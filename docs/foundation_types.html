@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.23">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="description" content="openEHR Foundation Types specification">
 <meta name="keywords" content="openehr, identifiers, types">
 <title>Foundation Types</title>
@@ -62,12 +62,13 @@
 <li><a href="#_octet_class">3.3.4. Octet Class</a></li>
 <li><a href="#_string_class">3.3.5. String Class</a></li>
 <li><a href="#_uri_class">3.3.6. Uri Class</a></li>
-<li><a href="#_numeric_class">3.3.7. Numeric Class</a></li>
-<li><a href="#_ordered_numeric_class">3.3.8. Ordered_Numeric Class</a></li>
-<li><a href="#_integer_class">3.3.9. Integer Class</a></li>
-<li><a href="#_integer64_class">3.3.10. Integer64 Class</a></li>
-<li><a href="#_real_class">3.3.11. Real Class</a></li>
-<li><a href="#_double_class">3.3.12. Double Class</a></li>
+<li><a href="#_hrid_class">3.3.7. Hrid Class</a></li>
+<li><a href="#_numeric_class">3.3.8. Numeric Class</a></li>
+<li><a href="#_ordered_numeric_class">3.3.9. Ordered_Numeric Class</a></li>
+<li><a href="#_integer_class">3.3.10. Integer Class</a></li>
+<li><a href="#_integer64_class">3.3.11. Integer64 Class</a></li>
+<li><a href="#_real_class">3.3.12. Real Class</a></li>
+<li><a href="#_double_class">3.3.13. Double Class</a></li>
 </ul>
 </li>
 </ul>
@@ -127,7 +128,6 @@
 <ul class="sectlevel3">
 <li><a href="#_terminology_term_class">7.2.1. Terminology_term Class</a></li>
 <li><a href="#_terminology_code_class">7.2.2. Terminology_code Class</a></li>
-<li><a href="#_code_phrase_class">7.2.3. CODE_PHRASE Class</a></li>
 </ul>
 </li>
 </ul>
@@ -203,7 +203,7 @@
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-center valign-top" colspan="2">&#169; 2017 - 2025 The openEHR Foundation</th>
+<th class="tableblock halign-center valign-top" colspan="2">&#169; 2017 - 2026 The openEHR Foundation</th>
 </tr>
 </thead>
 <tbody>
@@ -367,7 +367,7 @@
 <p>The <code>functional</code> package includes types enabling functional programming primitives to be expressed in the openEHR modelling environment, i.e. functions-as-objects and 'lambda' expressions.</p>
 </div>
 <div class="paragraph">
-<p>The types are described in this specification are typically of two kinds: <em>built-in types</em>, which are those built in to a type system of the development language, and <em>library types</em>, which are assumed to be available in a (class) library defined in the formalism. Thus, the type <code>Boolean</code> is always assumed to exist in a formalism, while the type <code>Array&lt;T&gt;</code> is assumed to be available in a library. For practical purposes, these two categories do not matter greatly - whether <code>String</code> is really a library class (the usual case) or an inbuilt type doesn&#8217;t make much difference to the programmer. They are shown separately here mainly as an explanatory convenience. The built-in types are indicated in the UML with the <code>«Value_type»</code> stereotype.</p>
+<p>The types are described in this specification are typically of two kinds: <em>built-in types</em>, which are those built into a type system of the development language, and <em>library types</em>, which are assumed to be available in a (class) library defined in the formalism. Thus, the type <code>Boolean</code> is always assumed to exist in a formalism, while the type <code>Array&lt;T&gt;</code> is assumed to be available in a library. For practical purposes, these two categories do not matter greatly - whether <code>String</code> is really a library class (the usual case) or an inbuilt type doesn&#8217;t make much difference to the programmer. They are shown separately here mainly as an explanatory convenience. The built-in types are indicated in the UML with the <code>«Value_type»</code> stereotype.</p>
 </div>
 <div class="paragraph">
 <p>The assumptions that openEHR makes about existing types are documented below in terms of interface definitions. Each of these definitions contains <em>only the assumptions required for the given type to be used in the openEHR type system</em> - <strong>it is not by any means a complete interface definition</strong>. The name and semantics of any function used here for an assumed type <strong>might not be identical</strong> to those found in some implementation technologies. Any mapping required should be stated in the relevant implementation technology specification (ITS). To give a concrete example, where the assumed <code>Set&lt;T&gt;</code> type defined below has an operation <code>has (item: T): Boolean</code> which is used throughout the openEHR specifications, Java has the method <code>contains()</code> on its <code>Set&lt;T&gt;</code> class. In a Java implementation, the <code>contains()</code> method should then be used throughout the openEHR classes as expressed in Java, in place of the <code>has ()</code> method.</p>
@@ -777,7 +777,7 @@ other: <code><a href="#_ordered_class">Ordered</a>[1]</code><br>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>less_than_or_equal</strong> <em>alias</em> "&lt;=", "≤" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>less_than_or_equal</strong> <em>alias</em> "&#8656;", "≤" (<br>
 other: <code><a href="#_ordered_class">Ordered</a>[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code><br>
 <br>
@@ -970,7 +970,142 @@ other: <code><a href="#_string_class">String</a>[1]</code><br>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_numeric_class"><a class="anchor" href="#_numeric_class"></a>3.3.7. Numeric Class</h4>
+<h4 id="_hrid_class"><a class="anchor" href="#_hrid_class"></a>3.3.7. Hrid Class</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 33.3333%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Class</strong></p></th>
+<th class="tableblock halign-center valign-top" colspan="2"><p class="tableblock"><strong>Hrid</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p>A kind of String constrained to obey the syntax of an openEHR human-readable identifier (HRID), used to identify managed knowledge artefacts such as archetypes and templates.</p>
+</div>
+<div class="paragraph">
+<p>Two identifier forms are recognised: a modern (ADL 2) identifier, which is namespaced and carries a full <code>major.minor.patch</code> version, e.g. <code>org.openehr::openEHR-EHR-OBSERVATION.blood_pressure.v2.1.0</code>; and a legacy (ADL 1.4) identifier, which has no namespace and a major-only version, e.g. <code>openEHR-EHR-OBSERVATION.blood_pressure.v2</code>. The namespace is mandatory in the modern form and absent in the legacy form; <code><em>is_namespaced</em></code> discriminates the two. A namespaceless full-version string is therefore not a valid identifier.</p>
+</div>
+<div class="paragraph">
+<p>See the openEHR Artefact Identification specification for the grammar, version numbering, concept-identifier semantics and referencing model.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Inherit</strong></p></th>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><code><a href="#_string_class">String</a></code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Functions</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>is_valid</strong> (): <code><a href="#_boolean_class">Boolean</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>True if this identifier conforms to the HRID grammar defined in the openEHR Artefact Identification specification, i.e. it is either a namespaced modern (ADL 2) identifier or an unnamespaced legacy (ADL 1.4) identifier.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>is_namespaced</strong> (): <code><a href="#_boolean_class">Boolean</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>True if this identifier carries a <code><em>namespace</em></code>, i.e. is a modern (ADL 2) identifier; False for a legacy (ADL 1.4) identifier, which has no namespace.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>namespace</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The namespace of the identifier, in the form of a reverse domain name, e.g. <code>"org.openehr"</code>; mandatory in a modern (ADL 2) identifier and empty for a legacy (ADL 1.4) identifier.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>rm_publisher</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Identifier of the organisation originating the reference model on which the identified artefact is based, e.g. <code>"openEHR"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>rm_package</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Identifier of the reference model top-level package closure on which the identified artefact is based, e.g. <code>"EHR"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>rm_class</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Name of the reference model class on which the identified artefact is based, e.g. <code>"OBSERVATION"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>qualified_rm_class_name</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The qualified reference model class name, i.e. <code>rm_publisher '-' rm_package '-' rm_class</code>, e.g. <code>"openEHR-EHR-OBSERVATION"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>concept_id</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The ontological (domain) concept identifier of the artefact, e.g. <code>"blood_pressure"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>version_id</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The version part of the identifier as it appears after <code>'.v'</code>, e.g. <code>"1"</code>, <code>"1.8.2"</code> or <code>"1.8.2-rc.4"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>major_version</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The major version, i.e. the first numeric segment of <code><em>version_id</em></code>, e.g. <code>"1"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>minor_version</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The minor version, i.e. the second numeric segment of <code><em>version_id</em></code>; empty if not present.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>patch_version</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The patch version, i.e. the third numeric segment of <code><em>version_id</em></code>; empty if not present.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>version_status</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The lifecycle status implied by the version modifier: <code>"alpha"</code>, <code>"beta"</code> or <code>"release_candidate"</code> for a pre-release version (<code>'-alpha'</code>, <code>'-beta'</code>, <code>'-rc'</code> respectively), or <code>"released"</code> when no modifier is present. These correspond to the <code>VERSION_STATUS</code> values defined in the openEHR Base Types specification.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>build_count</strong> (): <code><a href="#_string_class">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The build count following a pre-release modifier, i.e. the number in <code>'-rc.'</code>, <code>'-alpha.'</code> or <code>'-beta.'</code>, e.g. <code>"4"</code> for <code>&#8230;&#8203;v1.8.2-rc.4</code>; empty if no build count is present.</p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_numeric_class"><a class="anchor" href="#_numeric_class"></a>3.3.8. Numeric Class</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 11.1111%;">
@@ -1020,7 +1155,7 @@ other: <code><a href="#_numeric_class">Numeric</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (abstract)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "&#42;" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "*" (<br>
 other: <code><a href="#_numeric_class">Numeric</a>[1]</code><br>
 ): <code><a href="#_numeric_class">Numeric</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -1059,7 +1194,7 @@ other: <code><a href="#_numeric_class">Numeric</a>[1]</code><br>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_ordered_numeric_class"><a class="anchor" href="#_ordered_numeric_class"></a>3.3.8. Ordered_Numeric Class</h4>
+<h4 id="_ordered_numeric_class"><a class="anchor" href="#_ordered_numeric_class"></a>3.3.9. Ordered_Numeric Class</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 11.1111%;">
@@ -1085,7 +1220,7 @@ other: <code><a href="#_numeric_class">Numeric</a>[1]</code><br>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_integer_class"><a class="anchor" href="#_integer_class"></a>3.3.9. Integer Class</h4>
+<h4 id="_integer_class"><a class="anchor" href="#_integer_class"></a>3.3.10. Integer Class</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 11.1111%;">
@@ -1135,7 +1270,7 @@ other: <code><a href="#_integer_class">Integer</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (effected)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "&#42;" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "*" (<br>
 other: <code><a href="#_integer_class">Integer</a>[1]</code><br>
 ): <code><a href="#_integer_class">Integer</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -1239,7 +1374,7 @@ other: <code><a href="#_integer_class">Integer</a>[1]</code><br>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_integer64_class"><a class="anchor" href="#_integer64_class"></a>3.3.10. Integer64 Class</h4>
+<h4 id="_integer64_class"><a class="anchor" href="#_integer64_class"></a>3.3.11. Integer64 Class</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 11.1111%;">
@@ -1289,7 +1424,7 @@ other: <code><a href="#_integer_class">Integer</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (effected)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "&#42;" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "*" (<br>
 other: <code><a href="#_integer_class">Integer</a>[1]</code><br>
 ): <code><a href="#_integer64_class">Integer64</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -1393,7 +1528,7 @@ other: <code><a href="#_integer64_class">Integer64</a>[1]</code><br>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_real_class"><a class="anchor" href="#_real_class"></a>3.3.11. Real Class</h4>
+<h4 id="_real_class"><a class="anchor" href="#_real_class"></a>3.3.12. Real Class</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 11.1111%;">
@@ -1450,7 +1585,7 @@ other: <code><a href="#_real_class">Real</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (effected)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "&#42;" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "*" (<br>
 other: <code><a href="#_real_class">Real</a>[1]</code><br>
 ): <code><a href="#_real_class">Real</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -1545,7 +1680,7 @@ other: <code><a href="#_real_class">Real</a>[1]</code><br>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_double_class"><a class="anchor" href="#_double_class"></a>3.3.12. Double Class</h4>
+<h4 id="_double_class"><a class="anchor" href="#_double_class"></a>3.3.13. Double Class</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 11.1111%;">
@@ -1602,7 +1737,7 @@ other: <code><a href="#_double_class">Double</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (effected)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "&#42;" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "*" (<br>
 other: <code><a href="#_double_class">Double</a>[1]</code><br>
 ): <code><a href="#_double_class">Double</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -1807,7 +1942,7 @@ v: <code>T[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>there_exists</strong> <em>alias</em> "there exists", "∃" (<br>
-test: <code>Operation[1]</code><br>
+test: <code><a href="#_function_class">FUNCTION</a>&lt;<a href="#_tuple1_class">TUPLE1</a>&lt;T&gt;,<a href="#_boolean_class">Boolean</a>&gt;[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Existential quantifier applied to container, taking one agent argument <code><em>test</em></code> whose signature is <code>(v:T): Boolean</code>.</p>
@@ -1816,7 +1951,7 @@ test: <code>Operation[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>for_all</strong> <em>alias</em> "for all", "∀" (<br>
-test: <code>Operation[1]</code><br>
+test: <code><a href="#_function_class">FUNCTION</a>&lt;<a href="#_tuple1_class">TUPLE1</a>&lt;T&gt;,<a href="#_boolean_class">Boolean</a>&gt;[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Universal quantifier applied to container, taking one agent argument <code><em>test</em></code> whose signature is <code>(v:T): Boolean</code>.</p>
@@ -1825,7 +1960,7 @@ test: <code>Operation[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>matching</strong> (<br>
-test: <code>Operation[1]</code><br>
+test: <code><a href="#_function_class">FUNCTION</a>&lt;<a href="#_tuple1_class">TUPLE1</a>&lt;T&gt;,<a href="#_boolean_class">Boolean</a>&gt;[1]</code><br>
 ): <code><a href="#_list_class">List</a>&lt;T&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Return a List all items matching the predicate function <code><em>test</em></code> which has signature <code>(v:T): Boolean</code>. If no matches, an empty List is returned.</p>
@@ -1834,7 +1969,7 @@ test: <code>Operation[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>select</strong> (<br>
-test: <code>Operation[1]</code><br>
+test: <code><a href="#_function_class">FUNCTION</a>&lt;<a href="#_tuple1_class">TUPLE1</a>&lt;T&gt;,<a href="#_boolean_class">Boolean</a>&gt;[1]</code><br>
 ): <code>T</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Return first item matching the predicate function <code><em>test</em></code> which has signature <code>(v:T): Boolean</code>, or Void if no match.</p>
@@ -2057,8 +2192,7 @@ a_key: <code>K[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p>Interval abstraction, featuring upper and lower limits that may be open or closed, included or not included.
-Interval of ordered items.</p>
+<p>Interval abstraction, featuring upper and lower limits that may be open or closed, included or not included.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -2074,48 +2208,42 @@ Interval of ordered items.</p>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower</strong>: <code>T</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Lower bound.
-lower bound.</p>
+<p>Lower bound.</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper</strong>: <code>T</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Upper bound.
-Upper bound.</p>
+<p>Upper bound.</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower_unbounded</strong>: <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if <code><em>lower</em></code> boundary open (i.e. = <code>-infinity</code>).
-lower boundary open (i.e. = -infinity)</p>
+<p>True if <code><em>lower</em></code> boundary open (i.e. = <code>-infinity</code>).</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper_unbounded</strong>: <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if <code><em>upper</em></code> boundary open (i.e. = <code>+infinity</code>).
-upper boundary open (i.e. = +infinity)</p>
+<p>True if <code><em>upper</em></code> boundary open (i.e. = <code>+infinity</code>).</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower_included</strong>: <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if <code><em>lower</em></code> boundary value included in range, if <code>not <em>lower_unbounded</em></code>.
-lower boundary value included in range if not lower_unbounded.</p>
+<p>True if <code><em>lower</em></code> boundary value included in range, if <code>not <em>lower_unbounded</em></code>.</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper_included</strong>: <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if <code><em>upper</em></code> boundary value included in range if <code>not <em>upper_unbounded</em></code>.
-upper boundary value included in range if not upper_unbounded.</p>
+<p>True if <code><em>upper</em></code> boundary value included in range if <code>not <em>upper_unbounded</em></code>.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -2130,13 +2258,9 @@ upper boundary value included in range if not upper_unbounded.</p>
 e: <code>T[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code><br>
 <br>
-<em>Post_result</em>: <code>Result = (lower_unbounded or lower_included and v &gt;= lower) or v &gt; lower and (upper_unbounded or upper_included and v &lt;= upper or v &lt; upper)</code></p></td>
+<em>Post_result</em>: <code>Result = (lower_unbounded or (lower_included and e &gt;= lower) or e &gt; lower) and (upper_unbounded or (upper_included and e &lt;= upper) or e &lt; upper)</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if the value <code>e</code> is properly contained in this Interval.
-True if (lower_unbounded or
-lower_included and v &gt;= lower) or v &gt; lower and
-(upper_unbounded or
-upper_included and v &lt;= upper or v &lt; upper)</p>
+<p>True if the value <code>e</code> is properly contained in this Interval.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -2146,7 +2270,7 @@ upper_included and v &lt;= upper or v &lt; upper)</p>
 other: <code><a href="#_interval_class">Interval</a>[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if there is any overlap between intervals represented by Current and <code><em>other</em></code>. True if at least one limit of <code><em>other</em></code> is strictly inside the limits of this interval.</p>
+<p>True if there is any overlap between intervals represented by Current and <code><em>other</em></code>, i.e. at least one limit of <code><em>other</em></code> is strictly inside the limits of this interval.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -2156,12 +2280,12 @@ other: <code><a href="#_interval_class">Interval</a>[1]</code><br>
 other: <code><a href="#_interval_class">Interval</a>[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if current interval properly contains <code><em>other</em></code>? True if all points of <code><em>other</em></code> are inside the current interval.</p>
+<p>True if current interval properly contains <code><em>other</em></code>, i.e. all points of <code><em>other</em></code> are inside the current interval.</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
-(effected)</strong></p></th>
+(abstract)</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>is_equal</strong> (<br>
 other: <code><a href="#_any_class">Any</a>[1]</code><br>
 ): <code><a href="#_boolean_class">Boolean</a></code></p></td>
@@ -2227,8 +2351,8 @@ other: <code><a href="#_any_class">Any</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (redefined)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower_unbounded</strong>: <code><a href="#_boolean_class">Boolean</a><br>
-{default&#160;=&#160;false}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower_unbounded</strong>: <code><a href="#_boolean_class">Boolean</a></code><br>
+<code>{default&#160;=&#160;false}</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Lower boundary open (i.e. = -infinity).</p>
 </div></div></td>
@@ -2236,8 +2360,8 @@ other: <code><a href="#_any_class">Any</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (redefined)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper_unbounded</strong>: <code><a href="#_boolean_class">Boolean</a><br>
-{default&#160;=&#160;false}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper_unbounded</strong>: <code><a href="#_boolean_class">Boolean</a></code><br>
+<code>{default&#160;=&#160;false}</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Upper boundary open (i.e. = +infinity).</p>
 </div></div></td>
@@ -2245,8 +2369,8 @@ other: <code><a href="#_any_class">Any</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (redefined)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower_included</strong>: <code><a href="#_boolean_class">Boolean</a><br>
-{default&#160;=&#160;true}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>lower_included</strong>: <code><a href="#_boolean_class">Boolean</a></code><br>
+<code>{default&#160;=&#160;true}</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Lower boundary value included in range if not <code><em>lower_unbounded</em></code>.</p>
 </div></div></td>
@@ -2254,8 +2378,8 @@ other: <code><a href="#_any_class">Any</a>[1]</code><br>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
 (redefined)</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper_included</strong>: <code><a href="#_boolean_class">Boolean</a><br>
-{default&#160;=&#160;true}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>upper_included</strong>: <code><a href="#_boolean_class">Boolean</a></code><br>
+<code>{default&#160;=&#160;true}</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Upper boundary value included in range if not <code><em>upper_unbounded</em></code>.</p>
 </div></div></td>
@@ -2338,7 +2462,7 @@ other: <code><a href="#_any_class">Any</a>[1]</code><br>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Multiplicity_unbounded_marker</strong>: <code>char&#160;=&#160;'&#42;'</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Multiplicity_unbounded_marker</strong>: <code><a href="#_character_class">Character</a>&#160;=&#160;'*'</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Symbol to use to indicate upper limit unbounded.</p>
 </div></div></td>
@@ -2547,7 +2671,7 @@ For reasons of readability in data, it is strongly recommended that the 'extende
 </div>
 </li>
 <li>
-<p>The time <code>24:00:00</code> (or <code>240000</code>) is not allowed anywhere, whereas in ISO 8601:2019 it appears to be legal at least for pure times. This deviation is also appears to be used in HL7v2 and HL7v3 (where midnight is defined as the time <code>00:00:00</code>), and is preferable to the documented standard, since a date/time with time of <code>24:00:00</code> is really the next day, i.e. the date part is then incorrect.</p>
+<p>The time <code>24:00:00</code> (or <code>240000</code>) is not allowed anywhere, whereas in ISO 8601:2019 it appears to be legal at least for pure times. This deviation also appears to be used in HL7v2 and HL7v3 (where midnight is defined as the time <code>00:00:00</code>), and is preferable to the documented standard, since a date/time with time of <code>24:00:00</code> is really the next day, i.e. the date part is then incorrect.</p>
 </li>
 </ul>
 </div>
@@ -2679,7 +2803,7 @@ For reasons of readability in data, it is strongly recommended that the 'extende
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Max_days_in_year</strong>: <code><a href="#_integer_class">Integer</a></code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Max_days_in_year</strong>: <code><a href="#_integer_class">Integer</a>&#160;=&#160;Days_in_leap_year</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Maximum number of days in a year, i.e. accounting for leap years.</p>
 </div></div></td>
@@ -3162,13 +3286,6 @@ allowing the <code>W</code> designator in the same expression as other designato
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>timezone</strong> (): <code><a href="#_iso8601_timezone_class">Iso8601_timezone</a></code></p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Timezone; may be Void.</p>
-</div></div></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>month_unknown</strong> (): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Indicates whether month in year is unknown. If so, the date is of the form <code>"YYYY"</code>.</p>
@@ -3386,14 +3503,14 @@ A small deviation to the ISO 8601:2004 standard in this class is that the time <
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>minute_unknown</strong> (): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Indicates whether minute is unknown. If so, the time is of the form “hh”.</p>
+<p>Indicates whether minute is unknown. If so, the time is of the form "hh".</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>second_unknown</strong> (): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Indicates whether second is unknown. If so and month is known, the time is of the form <code>"hh:mm"</code> or <code>"hhmm"</code>.</p>
+<p>Indicates whether second is unknown. If so and minute is known, the time is of the form <code>"hh:mm"</code> or <code>"hhmm"</code>.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -3931,7 +4048,7 @@ two deviations from ISO 8601 are supported, the first, to allow a negative sign,
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>to_seconds</strong> (): <code><a href="#_real_class">Real</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Total number of seconds equivalent (including fractional) of entire duration. Where non-definite elements such as year and month (i.e. 'Y' and 'M') are included, the corresponding 'average' durations from <code>Time_definitions</code> are used to compute the result.</p>
+<p>Total number of seconds equivalent (including fractional) of entire duration. Where non-definite elements such as year and month (i.e. 'Y' and 'M') are included, the corresponding 'average' durations from <code><a href="#_time_definitions_class">Time_definitions</a></code> are used to compute the result. Using the constants defined there, the computation is <code>to_seconds = years × Average_days_in_year × spd + months × Average_days_in_month × spd + weeks × Days_in_week × spd + days × spd + hours × Minutes_in_hour × Seconds_in_minute + minutes × Seconds_in_minute + seconds + fractional_seconds</code>, where <code>spd = Hours_in_day × Minutes_in_hour × Seconds_in_minute</code> is the number of seconds in a day (86400).</p>
 </div></div></td>
 </tr>
 <tr>
@@ -3961,7 +4078,7 @@ a_val: <code><a href="#_iso8601_duration_class">Iso8601_duration</a>[1]</code><b
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "&#42;" (<br>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>multiply</strong> <em>alias</em> "*" (<br>
 a_val: <code><a href="#_real_class">Real</a>[1]</code><br>
 ): <code><a href="#_iso8601_duration_class">Iso8601_duration</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
@@ -4127,7 +4244,7 @@ a_val: <code><a href="#_real_class">Real</a>[1]</code><br>
 (effected)</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>is_extended</strong> (): <code><a href="#_boolean_class">Boolean</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>True if this time-zone uses ‘:’ separators.</p>
+<p>True if this time-zone uses ':' separators.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -4309,63 +4426,6 @@ a_val: <code><a href="#_real_class">Real</a>[1]</code><br>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>uri</strong>: <code><a href="#_uri_class">Uri</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>The URI reference that may be used as a concrete key into a notional terminology service for queries that can obtain the term text, definition, and other associated elements.</p>
-</div></div></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="_code_phrase_class"><a class="anchor" href="#_code_phrase_class"></a>7.2.3. CODE_PHRASE Class</h4>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 11.1111%;">
-<col style="width: 33.3333%;">
-<col style="width: 55.5556%;">
-</colgroup>
-<tbody>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Class</strong></p></th>
-<th class="tableblock halign-center valign-top" colspan="2"><p class="tableblock"><strong>CODE_PHRASE</strong></p></th>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
-<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p>A fully coordinated (i.e. all coordination has been performed) term from a terminology service (as distinct from a particular terminology).</p>
-</div>
-<div class="paragraph">
-<p>Retain for LEGACY only, while ADL1.4 requires CODE_PHRASE.</p>
-</div></div></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Attributes</strong></p></th>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>terminology_id</strong>: <code><a href="/releases/BASE/development/base_types.html#_terminology_id_class" target="_blank" rel="noopener">TERMINOLOGY_ID</a></code></p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Identifier of the distinct terminology from which the code_string (or its elements) was extracted.</p>
-</div></div></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>code_string</strong>: <code><a href="#_string_class">String</a></code></p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>The key used by the terminology service to identify a concept or coordination of concepts. This string is most likely parsable inside the terminology service, but nothing can be assumed about its syntax outside that context.</p>
-</div></div></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>preferred_term</strong>: <code><a href="#_string_class">String</a></code></p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Optional attribute to carry preferred term corresponding to the code or expression in <code><em>code_string</em></code>. Typical use in integration situations which create mappings, and representing data for which both a (non-preferred) actual term and a preferred term are both required.</p>
-</div></div></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Invariants</strong></p></th>
-<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p><em>Code_string_valid</em>: <code>not code_string.is_empty</code></p>
 </div></div></td>
 </tr>
 </tbody>
@@ -4694,6 +4754,15 @@ a_val: <code><a href="#_real_class">Real</a>[1]</code><br>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>{type: "string", format: "uri"}</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Hrid</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Human-readable knowledge-artefact identifier (a <code>String</code> constrained to the HRID syntax)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java.lang.String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>System.String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>string</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>xs:string</code> (pattern-restricted)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>{type: "string", pattern: "&#8230;&#8203;"}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Array&lt;T&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Contiguous Array</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Array&lt;T&gt;</code></p></td>
@@ -4798,17 +4867,63 @@ a_val: <code><a href="#_real_class">Real</a>[1]</code><br>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.3.0</p></td>
+<th class="tableblock halign-center valign-top" colspan="4"><p class="tableblock"><strong>BASE Release 1.3.0 (unreleased)</strong></p></th>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.3.6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Introduce the <code>Hrid</code> primitive type: a <code>String</code> constrained to the human-readable identifier (HRID) grammar defined in the <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">Artefact Identification</a> specification, with segment and version accessors. Resolves the ADL 2 / Base Types HRID syntax conflict (<a href="https://specifications.openehr.org/tickets/SPECBASE-49" target="_blank" rel="noopener">SPECBASE-49</a>, <a href="https://specifications.openehr.org/tickets/SPECPR-363" target="_blank" rel="noopener">SPECPR-363</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>10 Oct 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clarify how <code>Iso8601_duration.<em>to_seconds()</em></code> converts durations containing years and months to seconds&#8201;&#8212;&#8201;add the explicit conversion formula and a cross-reference to the <code>Time_Definitions</code> 'average' day-count constants (<a href="https://specifications.openehr.org/tickets/SPECPR-386" target="_blank" rel="noopener">SPECPR-386</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">P Pazos,<br>
+S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24 Jul 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove the <code><em>timezone</em></code> function from <code>Iso8601_date</code>: an ISO 8601 date does not carry a timezone (the time shift applies only to the time part), so the accessor&#8201;&#8212;&#8201;carried over from <code>Iso8601_date_time</code> / <code>Iso8601_time</code>&#8201;&#8212;&#8201;is removed (<a href="https://specifications.openehr.org/tickets/SPECPR-426" target="_blank" rel="noopener">SPECPR-426</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J Mewes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">24 Jul 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Correct documentation typos in the Overview and Time types, and remove the repeated meaning text in the <code>Interval</code> <code><em>intersects</em></code> and <code><em>contains</em></code> function documentation (<a href="https://specifications.openehr.org/tickets/SPECPR-458" target="_blank" rel="noopener">SPECPR-458</a>, <a href="https://specifications.openehr.org/tickets/SPECPR-459" target="_blank" rel="noopener">SPECPR-459</a>, <a href="https://specifications.openehr.org/tickets/SPECPR-460" target="_blank" rel="noopener">SPECPR-460</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R Kavanagh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">23 Jul 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type the <code>test</code> argument of the <code>Container</code> predicate functions (<code>there_exists</code>, <code>for_all</code>, <code>matching</code>, <code>select</code>) as <code>FUNCTION&lt;TUPLE1&lt;T&gt;, Boolean&gt;</code> instead of the undefined <code>Operation</code> type&#8201;&#8212;&#8201;a UML-to-BMM omission in <a href="https://specifications.openehr.org/tickets/SPECBASE-48" target="_blank" rel="noopener">SPECBASE-48</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">23 Jul 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add BMM definition of BASE and render class asciidoc files (<a href="https://specifications.openehr.org/tickets/SPECBASE-48" target="_blank" rel="noopener">SPECBASE-48</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11 May 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Documentation fixes and typos (including <a href="https://specifications.openehr.org/tickets/SPECPR-391" target="_blank" rel="noopener">SPECPR-391</a>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu,<br>
 P Pazos</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>10 Jan 2025</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 Jan 2025</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://specifications.openehr.org/tickets/SPECBASE-32" target="_blank" rel="noopener">SPECBASE-32</a>: Improve Types cross-reference table in Foundation types.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">09 Jan 2025</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://specifications.openehr.org/tickets/SPECAM-82" target="_blank" rel="noopener">SPECAM-82</a>: Add legacy <code>CODE_PHRASE</code> class to Foundation Types to support AOM 1.4 model.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T Beale</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">26 Apr 2023</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.2.1</p></td>
@@ -4876,7 +4991,7 @@ P Pazos</p></td>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-01-09 14:04:12 UTC
+Last updated 2026-12-04 11:27:16 UTC
 </div>
 </div>
 <script src="https://specifications.openehr.org/js/asciidoctor-tabs.js"></script>
