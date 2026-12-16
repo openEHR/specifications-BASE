@@ -6,9 +6,9 @@ A key semantic difference exists with references as opposed to identifiers. A re
 
 Various forms of the references based on the HRID are used, depending on the need, as described below. These are denoted as follows:
 
-* the interface HRID reference (`ihrid_ref`), which is the same for all artefact instances sharing the same core interface, in other words, the form of the identifier including only the major version; this will match the latest release available of that major version;
-* the specific interface HRID reference (`sihrid_ref`), which is the form of the identifier including the major and minor versions, which will match a specific release of the interface;
-* the physical HRID reference (`phrid_ref`), which identifies artefact instances which are identical; this is the form of identifier with the full version identifier included.
+* the interface HRID reference (`ihrid_ref`), which is the same for all artefact instances sharing the same core interface, in other words, the form of the identifier including only the major version; this will match the latest release available of that major version, e.g. `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1`;
+* the specific interface HRID reference (`sihrid_ref`), which is the form of the identifier including the major and minor versions; this will match the latest patch release available of that minor version, e.g. `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5`;
+* the physical HRID reference (`phrid_ref`), which identifies artefact instances which are identical; this is the form of identifier with the full version identifier included, and matches only that release, e.g. `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5.2`.
 
 A reference carries only numeric version segments (no pre-release modifier), matching the ADL 2 `ARCHETYPE_REF` token; a pre-release version is referenced by its full identifier (an `hrid`). The grammar for this is as follows.
 
@@ -35,6 +35,16 @@ Conversely, the following references denote physically distinct archetypes that 
 
 `org.openehr::openEHR-EHR-EVALUATION.diagnosis.*v1.1.5*` +
 `org.openehr::openEHR-EHR-EVALUATION.diagnosis.*v1.1.7*`
+
+=== Resolution of References
+
+The same resolution rule applies to every kind of artefact reference defined in this section, whatever the referencing artefact: a reference resolves to the most recent release of the referenced artefact, available in the resolving environment, whose version matches every version part the reference states. Thus:
+
+* `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1` matches the latest `v1.x.y` release, e.g. `v1.7.3`;
+* `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5` matches the latest `v1.5.y` release, e.g. `v1.5.2`, and never `v1.6.0` or later;
+* `org.openehr::openEHR-EHR-EVALUATION.clinical_synopsis.v1.5.2` matches only `v1.5.2`.
+
+The 'resolving environment' is the 'logical contents' of the repository used by the tool, i.e. its locally managed artefacts plus all virtually referenced libraries, so the same reduced-precision reference may resolve to different releases in different environments and at different times. For this reason, when an artefact is processed into a form used outside the authoring environment - a flat archetype or template, or an operational template - each reference it resolves is replaced by the full identifier (to patch level, with any modifier) of the artefact actually matched, so that the matched release is recorded and the processed artefact means the same everywhere. A source artefact retains its references as authored.
 
 == Source Artefact References
 
@@ -99,10 +109,16 @@ The general case is therefore as for archetype external references: a template r
 
 === Between Specialised Archetypes
 
-A specialised archetype refers to its parent using the human-readable reference, including only the major version. Two possible variants can occur:
+A specialised archetype refers to its parent using a human-readable reference (`hrid_ref`), which may state the parent's version at any precision: major version only (`ihrid_ref`), major and minor version (`sihrid_ref`), or the full version (`phrid_ref`). The reference resolves as described in <<Resolution of References>>, so that `v1` matches the latest `v1.x.y` release of the parent and `v1.5` the latest `v1.5.y` release.
+
+The major-version form is the normal one for published archetypes, since a minor or patch release of the parent is backwards compatible with its earlier releases of the same major version, and a major-only reference therefore lets a child follow such releases without itself being re-versioned. A minor or full version is stated where the child needs to be fixed to a particular release of its parent.
+
+Two possible variants can occur with respect to the namespace:
 
 * With a non-namespaced reference. This is assumed to come from the same namespace as the specialised archetype.
-* With a namespaced identifier where the namespace is different from that of the referencing archetype. This resolves against the latest release of the referenced archetype in the locally available repository copy of the referenced namespace.
+* With a namespaced reference where the namespace is different from that of the referencing archetype. This resolves against the releases of the referenced archetype in the locally available repository copy of the referenced namespace.
+
+When a specialised archetype is flattened, and when an operational template is generated, the specialisation parent reference is recorded as the full identifier of the parent actually matched (see the openEHR {openehr_am_aom2}#_archetype_references_and_version_resolution[AOM2^] and {openehr_am_opt2}[OPT2^] specifications).
 
 The following figure shows a number of archetypes related by specialisation.
 
