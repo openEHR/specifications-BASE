@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.23">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="description" content="openEHR Base Types specification">
 <meta name="keywords" content="openehr, identifiers, types">
 <title>Base Types</title>
@@ -81,13 +81,14 @@
 <ul class="sectlevel4">
 <li><a href="#_uid_based_identifiers">5.3.2.1. UID-based Identifiers</a></li>
 <li><a href="#_archetype_identifiers">5.3.2.2. Archetype Identifiers</a></li>
-<li><a href="#_terminology_identifiers">5.3.2.3. Terminology Identifiers</a></li>
-<li><a href="#_equivalence">5.3.2.4. Equivalence</a></li>
-<li><a href="#_identifying_versions_within_openehr_versioned_containers">5.3.2.5. Identifying Versions within openEHR Versioned Containers</a></li>
-<li><a href="#_generic_and_external_identifiers">5.3.2.6. Generic and External Identifiers</a></li>
-<li><a href="#_hierarchical_identifiers">5.3.2.7. Hierarchical Identifiers</a></li>
-<li><a href="#_composite_identifiers_and_case">5.3.2.8. Composite Identifiers and Case</a></li>
-<li><a href="#_composite_identifiers_and_language">5.3.2.9. Composite Identifiers and Language</a></li>
+<li><a href="#_template_identifiers">5.3.2.3. Template Identifiers</a></li>
+<li><a href="#_terminology_identifiers">5.3.2.4. Terminology Identifiers</a></li>
+<li><a href="#_equivalence">5.3.2.5. Equivalence</a></li>
+<li><a href="#_identifying_versions_within_openehr_versioned_containers">5.3.2.6. Identifying Versions within openEHR Versioned Containers</a></li>
+<li><a href="#_generic_and_external_identifiers">5.3.2.7. Generic and External Identifiers</a></li>
+<li><a href="#_hierarchical_identifiers">5.3.2.8. Hierarchical Identifiers</a></li>
+<li><a href="#_composite_identifiers_and_case">5.3.2.9. Composite Identifiers and Case</a></li>
+<li><a href="#_composite_identifiers_and_language">5.3.2.10. Composite Identifiers and Language</a></li>
 </ul>
 </li>
 <li><a href="#_references">5.3.3. References</a></li>
@@ -114,6 +115,16 @@
 </ul>
 </li>
 <li><a href="#_syntaxes">5.5. Syntaxes</a></li>
+</ul>
+</li>
+<li><a href="#_terminology_package">6. Terminology Package</a>
+<ul class="sectlevel2">
+<li><a href="#_overview_5">6.1. Overview</a></li>
+<li><a href="#_class_definitions_3">6.2. Class Definitions</a>
+<ul class="sectlevel3">
+<li><a href="#_code_phrase_class">6.2.1. CODE_PHRASE Class</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#_amendment_record">Amendment Record</a></li>
@@ -171,7 +182,7 @@
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-center valign-top" colspan="2">&#169; 2016 - 2025 The openEHR Foundation</th>
+<th class="tableblock halign-center valign-top" colspan="2">&#169; 2016 - 2026 The openEHR Foundation</th>
 </tr>
 </thead>
 <tbody>
@@ -351,14 +362,14 @@
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CR</strong>: <code>char&#160;=&#160;'\015'</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CR</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_character_class" target="_blank" rel="noopener">Character</a>&#160;=&#160;'\015'</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Carriage return character.</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>LF</strong>: <code>char&#160;=&#160;'\012'</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>LF</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_character_class" target="_blank" rel="noopener">Character</a>&#160;=&#160;'\012'</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Line feed character.</p>
 </div></div></td>
@@ -370,7 +381,7 @@
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Regex_any_pattern</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&#160;=&#160;".&#42;"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Regex_any_pattern</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&#160;=&#160;".*"</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"></div></td>
 </tr>
 <tr>
@@ -410,14 +421,13 @@
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><code><a href="#_basic_definitions_class">BASIC_DEFINITIONS</a></code></p></td>
 </tr>
 <tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Attributes</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Constants</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Local_terminology_id</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a><br>
-{default&#160;=&#160;"local"}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Local_terminology_id</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&#160;=&#160;"local"</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Predefined terminology identifier to indicate it is local to the knowledge resource in which it occurs, e.g. an archetype</p>
 </div></div></td>
@@ -441,7 +451,7 @@
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p>An enumeration of three values that may commonly occur in constraint models.</p>
+<p>An enumeration of three values (plus a deprecated synonym) that may commonly occur in constraint models.</p>
 </div>
 <div class="paragraph">
 <p>Use as the type of any attribute within this model, which expresses constraint on some attribute in a class in a reference model. For example to indicate validity
@@ -449,7 +459,7 @@ of Date/Time fields.</p>
 </div></div></td>
 </tr>
 <tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Attributes</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Constants</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
 </tr>
@@ -472,6 +482,25 @@ of Date/Time fields.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">prohibited</p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Constant to indicate disallowed presence of something.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">disallowed</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>(DEPRECATED) Constant to indicate disallowed presence of something.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+This is only used by AOM 1.4, while AOM 2 is using the <code>prohibited</code> alternative value.
+</td>
+</tr>
+</table>
 </div></div></td>
 </tr>
 </tbody>
@@ -497,7 +526,7 @@ of Date/Time fields.</p>
 </div></div></td>
 </tr>
 <tr>
-<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Attributes</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Constants</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
 </tr>
@@ -908,7 +937,7 @@ entity. E.g. there is no guarantee that two systems' "latest" version of the Per
 <p>the target of the reference is easily findable within the shared environment, and</p>
 </li>
 <li>
-<p>the reference does is valid regardless of the physical architecture of servers and applications.</p>
+<p>the reference is valid regardless of the physical architecture of servers and applications.</p>
 </li>
 </ul>
 </div>
@@ -1054,7 +1083,7 @@ UUIDs are also commonly known as GUIDs, which may be used as a synonym within im
 <div class="sect4">
 <h5 id="_archetype_identifiers"><a class="anchor" href="#_archetype_identifiers"></a>5.3.2.2. Archetype Identifiers</h5>
 <div class="paragraph">
-<p>The <code>ARCHETYPE_ID</code> subtype defines a multi-axial identifier for archetypes, meaning that each identifier instance denotes a single archetype within a multi-dimensional space. The space is can be thought of as 3-dimensional, or as a versioned 2-dimensional space, consisting of the following axes:</p>
+<p>The <code>ARCHETYPE_ID</code> subtype defines a multi-axial identifier for archetypes, meaning that each identifier instance denotes a single archetype within a multi-dimensional space. The space can be thought of as 3-dimensional, or as a versioned 2-dimensional space, consisting of the following axes:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1083,7 +1112,10 @@ UUIDs are also commonly known as GUIDs, which may be used as a synonym within im
 </ul>
 </div>
 <div class="paragraph">
-<p>The three outer sections are delimited by '.' characters, while the parts of the first section are delimited by <code>-</code> characters. As with any multi-axial identifier, the underlying principle of an archetype identifier is that all parts of the identifier must be able to be considered immutable. This means that no variable characteristic of an archetype (e.g. accrediting authority, which might change due to later accreditation by another authority, or may be multiple) can be included in its identifier. The explicit inclusion of version as part of the identifier means that two 'versions' of an archetype are actually two distinct archetypes. (The rules for archetype versions, revisions and other variants are given in the <a href="https://specifications.openehr.org/releases/AM/latest/Identification.html">openEHR Archetype Identification specification</a>.)</p>
+<p>The three outer sections are delimited by '.' characters, while the parts of the first section are delimited by <code>-</code> characters. As with any multi-axial identifier, the underlying principle of an archetype identifier is that all parts of the identifier must be able to be considered immutable. This means that no variable characteristic of an archetype (e.g. accrediting authority, which might change due to later accreditation by another authority, or may be multiple) can be included in its identifier. The explicit inclusion of version as part of the identifier means that two 'versions' of an archetype are actually two distinct archetypes. (The rules for archetype versions, revisions and other variants are given in the <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">openEHR Artefact Identification specification</a>.)</p>
+</div>
+<div class="paragraph">
+<p>An <code>ARCHETYPE_ID</code> carries the <em>exact</em> identification of an archetype: its complete version and, in the ADL 2 form, its namespace. Both legacy ADL 1.4 identifiers (a single major version, no namespace) and ADL 2 identifiers (mandatory namespace and a three-part <code>major.minor.patch</code> version) are accepted, so no migration is imposed on existing instances; the namespace is mandatory in the ADL 2 form and absent from the legacy form, so a namespaceless identifier carrying a minor or patch version is not well-formed. An <code>ARCHETYPE_ID</code> is <em>intended</em> to carry the complete identification rather than a reduced-precision reference. A reference matches artefacts at reduced <em>version</em> precision - e.g. the major version only - but, for an ADL 2 artefact, still carries the namespace, since omitting it (for example in an AQL query) would make the match ambiguous and is unsafe; a reference otherwise shares the same lexical form, so an identifier and a reference differ by precision and use rather than by type. Reference matching semantics are defined by the referencing model of the openEHR <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html#<em>referencing" target="_blank" rel="noopener">Artefact Identification</a> specification. The <code>_value</em></code> of an <code>ARCHETYPE_ID</code> is an <code>Hrid</code> (Foundation Types) and obeys the shared HRID grammar by construction.</p>
 </div>
 <div class="paragraph">
 <p>Examples of archetype identifiers include:</p>
@@ -1091,16 +1123,16 @@ UUIDs are also commonly known as GUIDs, which may be used as a synonym within im
 <div class="ulist">
 <ul>
 <li>
-<p><code>openEHR-EHR-SECTION.physical_examination.v2</code></p>
+<p><code>openEHR-EHR-SECTION.physical_examination.v2</code> (legacy ADL 1.4 form: major version only, no namespace)</p>
 </li>
 <li>
-<p><code>openEHR-EHR-SECTION.physical_examination-prenatal.v1</code></p>
+<p><code>openEHR-EHR-SECTION.physical_examination-prenatal.v1</code> (legacy ADL 1.4 form with a specialised domain concept)</p>
 </li>
 <li>
-<p><code>Hl7-RIM-Act.progress_note.v1</code></p>
+<p><code>org.openehr::openEHR-EHR-OBSERVATION.blood_pressure.v2.1.4</code> (ADL 2 form: mandatory namespace, three-part version)</p>
 </li>
 <li>
-<p><code>openEHR-EHR-OBSERVATION.progress_note-naturopathy.v2</code></p>
+<p><code>com.nedap::openEHR-EHR-OBSERVATION.pulse.v1.1.3</code> (ADL 2 form: namespace disambiguates the custodian)</p>
 </li>
 </ul>
 </div>
@@ -1114,14 +1146,23 @@ UUIDs are also commonly known as GUIDs, which may be used as a synonym within im
 <div class="title">Warning</div>
 </td>
 <td class="content">
-some archetype authoring tools have historically allowed a nonconforming version part within archetype identifiers which included the lifecycle status. This has led to some archetypes having an identifier whose version part is of the form <code>.v1draft</code> or similar. The openEHR Foundation will publish guidelines and a timeline on its website for dealing with this problem. New and existing archetype tools may have to support this exception, depending on where they are to be used, and it is recommended that it at least be supported via a command line switch or option. Where such non-conforming archetypes are re-used within a new environment, the identifier should be corrected.
+some archetype authoring tools have historically allowed a nonconforming version part within archetype identifiers which included the lifecycle status. This has led to some archetypes having an incorrect identifier whose version part is of the form <code>.v1draft</code> or similar.
 </td>
 </tr>
 </table>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_terminology_identifiers"><a class="anchor" href="#_terminology_identifiers"></a>5.3.2.3. Terminology Identifiers</h5>
+<h5 id="_template_identifiers"><a class="anchor" href="#_template_identifiers"></a>5.3.2.3. Template Identifiers</h5>
+<div class="paragraph">
+<p>The <code>TEMPLATE_ID</code> subtype identifies a template. The human-readable identifier (HRID) form is <em>strongly recommended</em> for template identifiers, mirroring the archetype identifier, and is the modern (ADL 2) form: <code>namespace '::' rm_publisher '-' rm_package '-' rm_class '.' concept_id '.v' version_id</code>, for example <code>org.example::openEHR-EHR-COMPOSITION.discharge_summary.v1.0.0</code>.</p>
+</div>
+<div class="paragraph">
+<p>For backward compatibility a legacy free-text template name remains a valid <code>TEMPLATE_ID</code>; the HRID form cannot be enforced, but the legacy form is <em>deprecated</em> and tooling is encouraged to generate consistent HRID template identifiers. The <code><em>is_hrid()</em></code> function reports whether a value conforms to the HRID grammar, and the segment and version accessors (<code>namespace()</code>, <code>qualified_rm_class_name()</code>, <code>concept_id()</code>, <code>version_id()</code>, <code>major_version()</code>, <code>minor_version()</code>, <code>patch_version()</code>) return the parsed parts when it does and are empty for a legacy identifier. The grammar itself is defined canonically in the openEHR <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">Artefact Identification</a> specification (realised by the <code>Hrid</code> primitive type in Foundation Types).</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_terminology_identifiers"><a class="anchor" href="#_terminology_identifiers"></a>5.3.2.4. Terminology Identifiers</h5>
 <div class="paragraph">
 <p>The <code>TERMINOLOGY_ID</code> subtype defines a globally unique single string identifier for terminologies. Terminology identifier values may include a version, either as part of the name, and/or according to the syntax defined in section 4.3.12 below. Examples of terminology identifiers include:</p>
 </div>
@@ -1157,13 +1198,13 @@ was indeed the one assigned to it in the particular version or edition.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_equivalence"><a class="anchor" href="#_equivalence"></a>5.3.2.4. Equivalence</h5>
+<h5 id="_equivalence"><a class="anchor" href="#_equivalence"></a>5.3.2.5. Equivalence</h5>
 <div class="paragraph">
 <p>Although there are anomalies in some published terminologies and between some versions or editions of the same terminology, two terminology identifiers that are the same, disregarding the version part, can usually be considered as semantic equivalents in the terminology world. However, depending on which source of strings have been chosen for the name part of the identifier, two different identifiers may also indicate the same terminology, e.g. "ICD10AM_2000" (NLM identifier used in UMLS) and "ICD10AM(2nd_ed)" refer to the same thing.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_identifying_versions_within_openehr_versioned_containers"><a class="anchor" href="#_identifying_versions_within_openehr_versioned_containers"></a>5.3.2.5. Identifying Versions within openEHR Versioned Containers</h5>
+<h5 id="_identifying_versions_within_openehr_versioned_containers"><a class="anchor" href="#_identifying_versions_within_openehr_versioned_containers"></a>5.3.2.6. Identifying Versions within openEHR Versioned Containers</h5>
 <div class="paragraph">
 <p>The <code>OBJECT_VERSION_ID</code> defines the semantics of the scheme used in openEHR for identifying versions within a versioned container, and uses a three-part identifier, consisting of:</p>
 </div>
@@ -1196,19 +1237,19 @@ was indeed the one assigned to it in the particular version or edition.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_generic_and_external_identifiers"><a class="anchor" href="#_generic_and_external_identifiers"></a>5.3.2.6. Generic and External Identifiers</h5>
+<h5 id="_generic_and_external_identifiers"><a class="anchor" href="#_generic_and_external_identifiers"></a>5.3.2.7. Generic and External Identifiers</h5>
 <div class="paragraph">
 <p>The <code>GENERIC_ID</code> type provides for identifiers of schemes other than defined concretely in the <code>BASE.base_types.identification</code> package. It has a single method scheme, which may be used to record the identifier type. The names of schemes are not currently controlled.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_hierarchical_identifiers"><a class="anchor" href="#_hierarchical_identifiers"></a>5.3.2.7. Hierarchical Identifiers</h5>
+<h5 id="_hierarchical_identifiers"><a class="anchor" href="#_hierarchical_identifiers"></a>5.3.2.8. Hierarchical Identifiers</h5>
 <div class="paragraph">
 <p>The <code>HIER_OBJECT_ID</code> type is defined to support hierarchical identifiers, often based on UUIDs or other similar machine-readable and -resolvable schemes.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_composite_identifiers_and_case"><a class="anchor" href="#_composite_identifiers_and_case"></a>5.3.2.8. Composite Identifiers and Case</h5>
+<h5 id="_composite_identifiers_and_case"><a class="anchor" href="#_composite_identifiers_and_case"></a>5.3.2.9. Composite Identifiers and Case</h5>
 <div class="paragraph">
 <p>All composite identifiers should follow two rules with regard to case, namely:</p>
 </div>
@@ -1243,7 +1284,7 @@ was indeed the one assigned to it in the particular version or edition.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_composite_identifiers_and_language"><a class="anchor" href="#_composite_identifiers_and_language"></a>5.3.2.9. Composite Identifiers and Language</h5>
+<h5 id="_composite_identifiers_and_language"><a class="anchor" href="#_composite_identifiers_and_language"></a>5.3.2.10. Composite Identifiers and Language</h5>
 <div class="paragraph">
 <p>In all the 'meaningful' identifier types above, with the possible exception of <code>GENERIC_ID</code>, the human-readable identifier sections are assumed to use only the basic latin character set, possibly with the addition of other special characters as allowed by the production rules defined below for each identifier. In most cases, the textual parts of these identifiers will be words from the English language, or else they will be recognisable words from other languages, where necessary alliterated into the latin alphabet. Accented and other diacritical letter variants are not allowed. This limitation is made in the interests of practical computability of identifiers, and is in common with class and attribute naming in shared UML models in the standards world, and also with internet domain names and internet URIs.</p>
 </div>
@@ -1669,7 +1710,7 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <tr>
 <th class="tableblock halign-center valign-top"></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p><em>Is_first_validity</em>: <code>not is_first xor trunk_version.is_equal(“1”)</code></p>
+<p><em>Is_first_validity</em>: <code>not is_first xor trunk_version.is_equal("1")</code></p>
 </div></div></td>
 </tr>
 </tbody>
@@ -1691,10 +1732,16 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p>Identifier for archetypes. Ideally these would identify globally unique archetypes.</p>
+<p>Globally unique identifier for an archetype, carrying the exact identification of the artefact - its complete version and, in the ADL 2 form, its namespace. An <code>ARCHETYPE_ID</code> is intended to carry the complete identification rather than a reduced-precision reference; a reference (which carries only a partial version, e.g. the major version only, while retaining the namespace of an ADL 2 artefact) shares the same lexical form and differs by precision and use rather than by type, with matching semantics defined by the Artefact Identification specification.</p>
 </div>
 <div class="paragraph">
-<p>Lexical form: <code>rm_originator  '-' rm_name  '-' rm_entity  '.' concept_name {  '-' specialisation }*  '.v' number</code>.</p>
+<p>Supports both legacy ADL 1.4 identifiers (no namespace, single major version) and ADL 2 identifiers (mandatory namespace and a three-part <code>major.minor.patch</code> version, optionally with a pre-release modifier).</p>
+</div>
+<div class="paragraph">
+<p>Lexical forms: <code>rm_originator '-' rm_name '-' rm_entity '.' concept_name \{ '-' specialisation } '.v' major_version</code> (legacy ADL 1.4, e.g. <code>openEHR-EHR-SECTION.physical_examination.v2</code>), or <code>namespace '::' rm_originator '-' rm_name '-' rm_entity '.' concept_name \{ '-' specialisation } '.v' version_id</code> (ADL 2, e.g. <code>org.openehr::openEHR-EHR-OBSERVATION.blood_pressure.v2.1.4</code>).</p>
+</div>
+<div class="paragraph">
+<p>The <code><em>value</em></code> obeys the openEHR human-readable identifier (HRID) grammar, realised by the <code>Hrid</code> primitive type; see the openEHR Artefact Identification specification for the grammar, version numbering and referencing model.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -1702,9 +1749,29 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><code><a href="#_object_id_class">OBJECT_ID</a></code></p></td>
 </tr>
 <tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Attributes</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1<br>
+(redefined)</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>value</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hrid_class" target="_blank" rel="noopener">Hrid</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The identifier string. Covariantly redefines <code>OBJECT_ID.<em>value</em></code> (<code>String</code>) as the <code>Hrid</code> primitive, so that an archetype identifier is a validated human-readable identifier by construction.</p>
+</div></div></td>
+</tr>
+<tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Functions</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>namespace</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The namespace of the identifier, in the form of a reverse domain name, e.g. <code>"org.openehr"</code>; mandatory in the ADL 2 form and empty for a legacy ADL 1.4 identifier.</p>
+</div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
@@ -1752,7 +1819,34 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>version_id</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Version of this archetype.</p>
+<p>Version identification of this archetype. For an ADL 2 identifier this is the three-part <code>major.minor.patch</code> version, optionally with a pre-release modifier, e.g. <code>"1.8.2"</code> or <code>"2.0.0-rc.4"</code>; for a legacy ADL 1.4 identifier it is the major version only, e.g. <code>"1"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>major_version</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The major version, i.e. the first numeric segment of <code><em>version_id</em></code>, e.g. <code>"1"</code>.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>minor_version</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The minor version, i.e. the second numeric segment of <code><em>version_id</em></code>; empty for a legacy ADL 1.4 (major-only) identifier.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>patch_version</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The patch version, i.e. the third numeric segment of <code><em>version_id</em></code>; empty for a legacy ADL 1.4 (major-only) identifier.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Invariants</strong></p></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p><em>Value_valid</em>: <code>value.is_valid</code></p>
 </div></div></td>
 </tr>
 </tbody>
@@ -1774,12 +1868,76 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p>Identifier for templates. Lexical form to be determined.</p>
+<p>Identifier for a template. The human-readable identifier (HRID) form is strongly recommended and is the modern (ADL 2) form: <code>namespace '::' rm_publisher '-' rm_package '-' rm_class '.' concept_id '.v' version_id</code>, e.g. <code>org.example::openEHR-EHR-COMPOSITION.discharge_summary.v1.0.0</code>.</p>
+</div>
+<div class="paragraph">
+<p>For backward compatibility a legacy free-text template name is still permitted, but is deprecated. The HRID grammar is defined by the openEHR Artefact Identification specification and realised by the <code>Hrid</code> primitive type; <code><em>is_hrid</em></code> reports whether a given value conforms to it, and the segment and version accessors return their parts when it does (and are empty for a legacy identifier).</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Inherit</strong></p></th>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><code><a href="#_object_id_class">OBJECT_ID</a></code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Functions</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>is_hrid</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_boolean_class" target="_blank" rel="noopener">Boolean</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>True if <code><em>value</em></code> conforms to the openEHR human-readable identifier (HRID) grammar, i.e. is a valid <code>Hrid</code>; False for a legacy free-text template identifier.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>namespace</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The namespace of the identifier, in the form of a reverse domain name, e.g. <code>"org.example"</code>; mandatory when <code><em>value</em></code> is in HRID (ADL 2) form and empty for a legacy free-text template identifier.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>qualified_rm_class_name</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The qualified reference model class name, i.e. <code>rm_publisher '-' rm_package '-' rm_class</code>, e.g. <code>"openEHR-EHR-COMPOSITION"</code>; empty if <code><em>value</em></code> is not an HRID.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>concept_id</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The template concept identifier, e.g. <code>"discharge_summary"</code>; empty if <code><em>value</em></code> is not an HRID.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>version_id</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The version part of the identifier as it appears after <code>'.v'</code>, e.g. <code>"1.0.0"</code>; empty if <code><em>value</em></code> is not an HRID.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>major_version</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The major version, i.e. the first numeric segment of <code><em>version_id</em></code>; empty if <code><em>value</em></code> is not an HRID.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>minor_version</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The minor version, i.e. the second numeric segment of <code><em>version_id</em></code>; empty if not present or <code><em>value</em></code> is not an HRID.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>patch_version</strong> (): <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The patch version, i.e. the third numeric segment of <code><em>version_id</em></code>; empty if not present or <code><em>value</em></code> is not an HRID.</p>
+</div></div></td>
 </tr>
 </tbody>
 </table>
@@ -1960,7 +2118,7 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Invariants</strong></p></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p><em>Type_validity</em>: <code>type.is_equal(“PERSON”) or type.is_equal(“ORGANISATION”) or type.is_equal(“GROUP”) or type.is_equal(“AGENT”)or type.is_equal(“ROLE”) or type.is_equal(“PARTY”) or type.is_equal(“ACTOR”)</code></p>
+<p><em>Type_validity</em>: <code>type.is_equal("PERSON") or type.is_equal("ORGANISATION") or type.is_equal("GROUP") or type.is_equal("AGENT") or type.is_equal("ROLE") or type.is_equal("PARTY") or type.is_equal("ACTOR")</code></p>
 </div></div></td>
 </tr>
 </tbody>
@@ -2043,6 +2201,18 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <div class="paragraph">
 <p>The identifiers defined above are defined in their string form by the following EBNF grammar rules.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The general human-readable identifier (HRID) grammar shared by archetype and template identifiers - namespacing, reference-model class qualification, concept identifiers, version numbering, and reference precision tiers - is defined canonically in the openEHR <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">Artefact Identification</a> specification (realised computationally by the <code>Hrid</code> primitive type in Foundation Types). The <code>archetype_id</code> production below is a specific application of that grammar; the recommended <code>template_id</code> form follows the same grammar in its ADL 2 form (with the namespace mandatory), whereas a legacy free-text template identifier is unconstrained by it. A reference regular expression for the grammar - for validation and tooling - is given there alongside the EBNF.
+</td>
+</tr>
+</table>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="pygments highlight"><code data-lang="ebnf"><span></span><span class="tok-cm">(* ------------------------- UID, OID, UUID -------------------------- *)</span>
@@ -2079,15 +2249,21 @@ was indeed the one assigned to it in the particular version or edition.</p>
 <span class="tok-k">branch_version  </span><span class="tok-o">=</span> <span class="tok-k">number </span><span class="tok-p">;</span>
 
 <span class="tok-cm">(* -------------------------- ARCHETYPE_ID --------------------------- *)</span>
-<span class="tok-k">archetype_id        </span><span class="tok-o">=</span> <span class="tok-k">qualified_rm_entity</span><span class="tok-p">,</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">domain_concept</span><span class="tok-p">,</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">version_id </span><span class="tok-p">;</span>
-<span class="tok-k">qualified-rm-entity </span><span class="tok-o">=</span> <span class="tok-k">rm_originator</span><span class="tok-p">,</span> <span class="tok-s1">&#39;-&#39;</span><span class="tok-p">,</span> <span class="tok-k">rm_name</span><span class="tok-p">,</span> <span class="tok-s1">&#39;-&#39;</span><span class="tok-p">,</span> <span class="tok-k">rm_entity </span><span class="tok-p">;</span>
-<span class="tok-k">rm-originator       </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>     <span class="tok-cm">(* id of org originating the RM on which this archetype is based *)</span>
-<span class="tok-k">rm-name             </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>                      <span class="tok-cm">(* id of the RM on which the archetype is based *)</span>
-<span class="tok-k">rm-entity           </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>                                       <span class="tok-cm">(* ontological level in the RM *)</span>
-<span class="tok-k">domain-concept      </span><span class="tok-o">=</span> <span class="tok-k">concept-name</span><span class="tok-p">,</span> <span class="tok-p">{</span> <span class="tok-s1">&#39;-&#39;</span><span class="tok-p">,</span> <span class="tok-k">specialisation </span><span class="tok-p">}</span> <span class="tok-p">;</span>
-<span class="tok-k">concept-name        </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>
+<span class="tok-k">archetype_id        </span><span class="tok-o">=</span> <span class="tok-p">(</span> <span class="tok-k">namespace</span><span class="tok-p">,</span> <span class="tok-s1">&#39;::&#39;</span><span class="tok-p">,</span> <span class="tok-k">qualified_rm_entity</span><span class="tok-p">,</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">domain_concept</span><span class="tok-p">,</span> <span class="tok-s1">&#39;.v&#39;</span><span class="tok-p">,</span> <span class="tok-k">version_id </span><span class="tok-p">)</span>   <span class="tok-cm">(* namespaced (ADL 2) form *)</span>
+                    <span class="tok-p">|</span> <span class="tok-p">(</span> <span class="tok-k">qualified_rm_entity</span><span class="tok-p">,</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">domain_concept</span><span class="tok-p">,</span> <span class="tok-s1">&#39;.v&#39;</span><span class="tok-p">,</span> <span class="tok-k">major_version </span><span class="tok-p">)</span> <span class="tok-p">;</span>               <span class="tok-cm">(* legacy (ADL 1.4) form: no namespace, major version only *)</span>
+<span class="tok-k">namespace           </span><span class="tok-o">=</span> <span class="tok-k">alphanum-ext-str</span><span class="tok-p">,</span> <span class="tok-p">{</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">alphanum-ext-str </span><span class="tok-p">}</span> <span class="tok-p">;</span>      <span class="tok-cm">(* reverse domain name, e.g. org.openehr *)</span>
+<span class="tok-k">qualified_rm_entity </span><span class="tok-o">=</span> <span class="tok-k">rm_originator</span><span class="tok-p">,</span> <span class="tok-s1">&#39;-&#39;</span><span class="tok-p">,</span> <span class="tok-k">rm_name</span><span class="tok-p">,</span> <span class="tok-s1">&#39;-&#39;</span><span class="tok-p">,</span> <span class="tok-k">rm_entity </span><span class="tok-p">;</span>
+<span class="tok-k">rm_originator       </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>     <span class="tok-cm">(* id of org originating the RM on which this archetype is based *)</span>
+<span class="tok-k">rm_name             </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>                      <span class="tok-cm">(* id of the RM on which the archetype is based *)</span>
+<span class="tok-k">rm_entity           </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>                                       <span class="tok-cm">(* ontological level in the RM *)</span>
+<span class="tok-k">domain_concept      </span><span class="tok-o">=</span> <span class="tok-k">concept_name</span><span class="tok-p">,</span> <span class="tok-p">{</span> <span class="tok-s1">&#39;-&#39;</span><span class="tok-p">,</span> <span class="tok-k">specialisation </span><span class="tok-p">}</span> <span class="tok-p">;</span>
+<span class="tok-k">concept_name        </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>
 <span class="tok-k">specialisation      </span><span class="tok-o">=</span> <span class="tok-k">alphanum-str </span><span class="tok-p">;</span>
-<span class="tok-k">version-id          </span><span class="tok-o">=</span> <span class="tok-s1">&#39;v&#39;</span><span class="tok-p">,</span> <span class="tok-p">(</span> <span class="tok-s1">&#39;0&#39;</span> <span class="tok-p">|</span> <span class="tok-k">non-zero-digit</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-k">number </span><span class="tok-p">]</span> <span class="tok-p">)</span> <span class="tok-p">;</span>            <span class="tok-cm">(* numeric version identifier *)</span>
+<span class="tok-k">version_id          </span><span class="tok-o">=</span> <span class="tok-k">major_version</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">minor_version</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">patch_version</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-k">version_modifier </span><span class="tok-p">]</span> <span class="tok-p">]</span> <span class="tok-p">]</span> <span class="tok-p">;</span>
+<span class="tok-k">major_version       </span><span class="tok-o">=</span> <span class="tok-s1">&#39;0&#39;</span> <span class="tok-p">|</span> <span class="tok-k">non-zero-digit</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-k">number </span><span class="tok-p">]</span> <span class="tok-p">;</span>   <span class="tok-cm">(* reduced precision permitted: major, major.minor or major.minor.patch *)</span>
+<span class="tok-k">minor_version       </span><span class="tok-o">=</span> <span class="tok-s1">&#39;0&#39;</span> <span class="tok-p">|</span> <span class="tok-k">non-zero-digit</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-k">number </span><span class="tok-p">]</span> <span class="tok-p">;</span>
+<span class="tok-k">patch_version       </span><span class="tok-o">=</span> <span class="tok-s1">&#39;0&#39;</span> <span class="tok-p">|</span> <span class="tok-k">non-zero-digit</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-k">number </span><span class="tok-p">]</span> <span class="tok-p">;</span>
+<span class="tok-k">version_modifier    </span><span class="tok-o">=</span> <span class="tok-p">(</span> <span class="tok-s1">&#39;-rc&#39;</span> <span class="tok-p">|</span> <span class="tok-s1">&#39;-alpha&#39;</span> <span class="tok-p">|</span> <span class="tok-s1">&#39;-beta&#39;</span> <span class="tok-p">),</span> <span class="tok-p">[</span> <span class="tok-s1">&#39;.&#39;</span><span class="tok-p">,</span> <span class="tok-k">number </span><span class="tok-p">]</span> <span class="tok-p">;</span>  <span class="tok-cm">(* pre-release modifier + optional build count *)</span>
 
 <span class="tok-cm">(* ------------------------- TERMINOLOGY_ID -------------------------- *)</span>
 <span class="tok-k">terminology_id </span><span class="tok-o">=</span> <span class="tok-k">name-str</span><span class="tok-p">,</span> <span class="tok-p">[</span> <span class="tok-s1">&#39;(&#39;</span><span class="tok-p">,</span> <span class="tok-k">name-str</span><span class="tok-p">,</span> <span class="tok-s1">&#39;)&#39;</span> <span class="tok-p">]</span> <span class="tok-p">;</span>
@@ -2117,6 +2293,89 @@ was indeed the one assigned to it in the particular version or edition.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_terminology_package"><a class="anchor" href="#_terminology_package"></a>6. Terminology Package</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_overview_5"><a class="anchor" href="#_overview_5"></a>6.1. Overview</h3>
+<div class="paragraph">
+<p>The <code>base.base_types.terminology</code> package defines the <code>CODE_PHRASE</code> type. It represents a fully coordinated term obtained from a terminology service, identified by a <code>TERMINOLOGY_ID</code> (from the <code>identification</code> package) together with a <code>code_string</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<code>CODE_PHRASE</code> is retained for legacy purposes only, while the ADL 1.4 / AOM 1.4 model requires it. New models should instead use the <code>Terminology_code</code> and <code>Terminology_term</code> types defined in the <a href="https://specifications.openehr.org/releases/BASE/development/foundation_types.html" target="_blank" rel="noopener">Foundation Types</a> specification.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_class_definitions_3"><a class="anchor" href="#_class_definitions_3"></a>6.2. Class Definitions</h3>
+<div class="sect3">
+<h4 id="_code_phrase_class"><a class="anchor" href="#_code_phrase_class"></a>6.2.1. CODE_PHRASE Class</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 33.3333%;">
+<col style="width: 55.5556%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Class</strong></p></th>
+<th class="tableblock halign-center valign-top" colspan="2"><p class="tableblock"><strong>CODE_PHRASE</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Description</strong></p></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p>A fully coordinated (i.e. all coordination has been performed) term from a terminology service (as distinct from a particular terminology).</p>
+</div>
+<div class="paragraph">
+<p>Retain for LEGACY only, while ADL1.4 requires CODE_PHRASE.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Attributes</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Signature</strong></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Meaning</strong></p></th>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>terminology_id</strong>: <code><a href="#_terminology_id_class">TERMINOLOGY_ID</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Identifier of the distinct terminology from which the code_string (or its elements) was extracted.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>code_string</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The key used by the terminology service to identify a concept or coordination of concepts. This string is most likely parsable inside the terminology service, but nothing can be assumed about its syntax outside that context.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>preferred_term</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a></code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Optional attribute to carry preferred term corresponding to the code or expression in <code><em>code_string</em></code>. Typical use in integration situations which create mappings, and representing data for which both a (non-preferred) actual term and a preferred term are both required.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Invariants</strong></p></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p><em>Code_string_valid</em>: <code>not code_string.is_empty</code></p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_amendment_record"><a class="anchor" href="#_amendment_record"></a>Amendment Record</h2>
 <div class="sectionbody">
 <table class="tableblock frame-all grid-all stretch">
@@ -2136,12 +2395,45 @@ was indeed the one assigned to it in the particular version or edition.</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.3.0</p></td>
+<th class="tableblock halign-center valign-top" colspan="4"><p class="tableblock"><strong>BASE Release 1.3.0 (unreleased)</strong></p></th>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.3.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Define the <code>TEMPLATE_ID</code> identifier: the human-readable identifier (HRID) form is strongly recommended and, when used, is the modern (ADL 2) form carrying a mandatory namespace; a legacy free-text name remains permitted but is deprecated. Adds <code>is_hrid()</code>, HRID segment/version accessors and a Template Identifiers section (<a href="https://specifications.openehr.org/tickets/SPECBASE-42" target="_blank" rel="noopener">SPECBASE-42</a>, <a href="https://specifications.openehr.org/tickets/SPECPR-124" target="_blank" rel="noopener">SPECPR-124</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>10 Oct 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Redefine <code>ARCHETYPE_ID</code> as an exact archetype identifier rather than an identifier-or-reference: <code><em>value</em></code> is now the grammar-validated <code>Hrid</code> primitive, its version carries the three-part semantic version, and <code>namespace</code>, <code>major_version</code>, <code>minor_version</code> and <code>patch_version</code> accessors are added. The Syntaxes section defers the shared identifier grammar to the <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">Artefact Identification</a> specification (<a href="https://specifications.openehr.org/tickets/SPECBASE-35" target="_blank" rel="noopener">SPECBASE-35</a>, <a href="https://specifications.openehr.org/tickets/SPECBASE-49" target="_blank" rel="noopener">SPECBASE-49</a>, <a href="https://specifications.openehr.org/tickets/SPECBASE-50" target="_blank" rel="noopener">SPECBASE-50</a>, <a href="https://specifications.openehr.org/tickets/SPECPR-363" target="_blank" rel="noopener">SPECPR-363</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 Oct 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add BMM definition of BASE and render class asciidoc files (<a href="https://specifications.openehr.org/tickets/SPECBASE-48" target="_blank" rel="noopener">SPECBASE-48</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11 May 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Adding deprecated VALIDITY_KIND.disallowed (including <a href="https://specifications.openehr.org/tickets/SPECPR-378" target="_blank" rel="noopener">SPECPR-378</a> and <a href="https://specifications.openehr.org/tickets/SPECPR-387" target="_blank" rel="noopener">SPECPR-387</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">P Pazos</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">07 Mar 2025</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Improving definition of ARCHETYPE_ID (<a href="https://specifications.openehr.org/tickets/SPECBASE-35" target="_blank" rel="noopener">SPECBASE-35</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">09 Mar 2025</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Documentation fixes and typos (including <a href="https://specifications.openehr.org/tickets/SPECPR-365" target="_blank" rel="noopener">SPECPR-365</a> and <a href="https://specifications.openehr.org/tickets/SPECPR-392" target="_blank" rel="noopener">SPECPR-392</a>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu,<br>
 J Zeilstra,<br>
 P Bos</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>10 Jan 2025</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 Jan 2025</p></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top" colspan="4"><p class="tableblock"><strong>BASE Release 1.2.0</strong></p></th>
@@ -2215,7 +2507,7 @@ corrected definition of <code>UID_BASED_ID.<em>has_extension()</em></code> to 'T
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-01-09 14:04:15 UTC
+Last updated 2026-12-04 11:27:16 UTC
 </div>
 </div>
 <script src="https://specifications.openehr.org/js/asciidoctor-tabs.js"></script>

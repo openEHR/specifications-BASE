@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.23">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="description" content="openEHR Architecture Overview">
 <meta name="keywords" content="EHR, openehr, architecture">
 <title>Architecture Overview</title>
@@ -354,7 +354,7 @@
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-center valign-top" colspan="2">&#169; 2003 - 2025 The openEHR Foundation</th>
+<th class="tableblock halign-center valign-top" colspan="2">&#169; 2003 - 2026 The openEHR Foundation</th>
 </tr>
 </thead>
 <tbody>
@@ -508,7 +508,7 @@
 </ul>
 </div>
 <div class="paragraph">
-<p>Some of these specifications (e.g. Antlr grammars) are directly usable in software development. Most of the abstract specifications have concrete expressions in formalisms such as JSON, XML schema, openEHR BMM and REST APIs enabling their direct use in development. These are known as Implementation Technology Specifications (ITSs; also known as 'Platform-Specific Models' or PSMs), and are collected in the <a href="https://specifications.openehr.org/releases/ITS/latest/index" target="_blank" rel="noopener">ITS component</a> shown on the right. They also constitute openEHR&#8217;s <em>interoperability specifications</em>.</p>
+<p>Some of these specifications (e.g. Antlr grammars) are directly usable in software development. Most of the abstract specifications have concrete expressions in formalisms such as JSON, XML schema, openEHR BMM and REST APIs enabling their direct use in development. These are known as Implementation Technology Specifications (ITSs; also known as 'Platform-Specific Models' or PSMs), and are collected in the <a href="https://specifications.openehr.org/releases/ITS/development/index" target="_blank" rel="noopener">ITS component</a> shown on the right. They also constitute openEHR&#8217;s <em>interoperability specifications</em>.</p>
 </div>
 <div class="paragraph">
 <p>As implementation technologies change over time, the ITS specifications will be replaced, while the main group of abstract specifications will generally only change in response to real-world requirements other than information technology.</p>
@@ -975,7 +975,7 @@ Technological
 </table>
 </div>
 <div class="paragraph">
-<p>The openEHR specifications accordingly include an information viewpoint - the openEHR Reference Model - and a computational viewpoint - the openEHR Service Model. The Engineering viewpoint corresponds to the <a href="https://specifications.openehr.org/releases/ITS/latest/index" target="_blank" rel="noopener">openEHR Implementation Technology Specifications (ITS)</a>, while the Technological viewpoint corresponds to the technologies and components used in an actual deployment. An important aspect of the division into viewpoints is that there is generally not a 1:1 relationship between model specifications in each viewpoint. For example, there might be a concept of 'health mandate' (see <a href="https://www.iso.org/standard/58102.html">ISO 13940, Continuity of Care concepts</a>) in the enterprise viewpoint. In the information viewpoint, this might have become a model containing many classes. In the computational viewpoint, the information structures defined in the information viewpoint are likely to recur in multiple services, and there may or may not be a
+<p>The openEHR specifications accordingly include an information viewpoint - the openEHR Reference Model - and a computational viewpoint - the openEHR Service Model. The Engineering viewpoint corresponds to the <a href="https://specifications.openehr.org/releases/ITS/development/index" target="_blank" rel="noopener">openEHR Implementation Technology Specifications (ITS)</a>, while the Technological viewpoint corresponds to the technologies and components used in an actual deployment. An important aspect of the division into viewpoints is that there is generally not a 1:1 relationship between model specifications in each viewpoint. For example, there might be a concept of 'health mandate' (see <a href="https://www.iso.org/standard/58102.html">ISO 13940, Continuity of Care concepts</a>) in the enterprise viewpoint. In the information viewpoint, this might have become a model containing many classes. In the computational viewpoint, the information structures defined in the information viewpoint are likely to recur in multiple services, and there may or may not be a
 'health mandate' service. The granularity of services defined in the computational viewpoint corresponds most strongly to divisions of function in an enterprise or region, while the granularity of components in the information view points corresponds to the granularity of mental concepts in the problem space, the latter almost always being more fine-grained.</p>
 </div>
 </div>
@@ -1451,7 +1451,7 @@ a flexible way of including the arbitrary demographic attributes allowed in the 
 <div class="title">Figure 16. Structure of the ADL 1.4 <code>org.openehr.am</code> package</div>
 </div>
 <div class="paragraph">
-<p>Another key specification is the Archetype Identification specification, which defines semantics for archetype identifiers, versioning and life-cycle. The formal specifications may be found on the <a href="https://specifications.openehr.org/releases/AM/latest/index">Archetype Model index page</a>.</p>
+<p>Another key specification is the <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">Artefact Identification</a> specification in the BASE component, which defines semantics for archetype and template identifiers, versioning and life-cycle. The formal archetype specifications may be found on the <a href="https://specifications.openehr.org/releases/AM/latest/index" target="_blank" rel="noopener">Archetype Model index page</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1524,6 +1524,9 @@ based knowledge services in the environment, which along with services for acces
 <h4 id="_system_identity"><a class="anchor" href="#_system_identity"></a>6.1.1. System Identity</h4>
 <div class="paragraph">
 <p>Within the openEHR architecture, a <code><em>system_id</em></code> attribute is recorded both within each patient EHR (<a href="https://specifications.openehr.org/releases/RM/latest/ehr.html#_ehr_class" target="_blank" rel="noopener"><code>EHR</code> class</a>), and also within the audit created with each commit of data to an EHR (<a href="https://specifications.openehr.org/releases/RM/latest/common.html#_audit_details_class" target="_blank" rel="noopener"><code>AUDIT_DETAILS</code> class</a>). It is also used in feeder system audits that record the origin of imported data (<a href="https://specifications.openehr.org/releases/RM/latest/common.html#_feeder_audit_details_class" target="_blank" rel="noopener"><code>FEEDER_AUDIT_DETAILS</code> class</a>). This identifier identifies the logical EHR system as described above, and may be of any form. Common forms include the reverse domain name, GUID and OID string identifiers.</p>
+</div>
+<div class="paragraph">
+<p>While any of these forms is valid, a reverse domain name (e.g. <code>uk.nhs.ehr1</code>, <code>se.regionstockholm.openehr</code>) is the commonly recommended choice where the organisation legally responsible for the system has a stable domain, since it is globally unique, human-readable, and orders from the most general to the most specific part. A UUID/GUID or ISO OID is equally suitable where no stable domain applies or an opaque identifier is preferred. Because the <code><em>system_id</em></code> becomes embedded in the version identifiers of committed&#8201;&#8212;&#8201;and possibly signed&#8201;&#8212;&#8201;content, a globally unique form should be settled on before data is shared or federated, since it cannot easily be changed afterwards. Note that the <code><em>system_id</em></code> identifies the <em>logical</em> system responsible for the data, and is distinct both from the physical server host name (usually a forward domain name) and from any query-federation node identifier.</p>
 </div>
 <div class="paragraph">
 <p>The system identifier is <em>not assumed to be directly processable</em>, but may instead be used as a key, for example in a service maintaining location information.</p>
@@ -3642,7 +3645,7 @@ ehr:/347a5490-55ee-4da9-b91a-9bba710f730e/directory</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>This URI identifies a top-level item whose version identifier is <code>87284370-2D4B-4e3d-A3F3-F303D2F4F34B::uk.nhs.ehr1::2</code>, i.e. the second trunk version of the Versioned Object identified by the GUID, created at an EHR system identified by <code>net.nhs.rmh</code>. Note that the mention of a system in the version identifier does not imply that the requested EHR is at that system, only that the top-level object being sought was created at that system.</p>
+<p>This URI identifies a top-level item whose version identifier is <code>87284370-2D4B-4e3d-A3F3-F303D2F4F34B::uk.nhs.ehr1::2</code>, i.e. the second trunk version of the Versioned Object identified by the GUID, created at an EHR system identified by <code>uk.nhs.ehr1</code>. Note that the mention of a system in the version identifier does not imply that the requested EHR is at that system, only that the top-level object being sought was created at that system.</p>
 </div>
 </div>
 <div class="sect4">
@@ -4381,11 +4384,27 @@ and also provides an expression of each of the abstract models in the ITS formal
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.3.0</p></td>
+<th class="tableblock halign-center valign-top" colspan="4"><p class="tableblock"><strong>BASE Release 1.3.0 (unreleased)</strong></p></th>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.3.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Point to the <a href="https://specifications.openehr.org/releases/BASE/development/artefact_identification.html" target="_blank" rel="noopener">Artefact Identification</a> specification, relocated from the AM component to BASE (<a href="https://specifications.openehr.org/tickets/SPECBASE-50" target="_blank" rel="noopener">SPECBASE-50</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>10 Oct 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Complete the <code><em>system_id</em></code> documentation for <a href="https://specifications.openehr.org/tickets/SPECPR-392" target="_blank" rel="noopener">SPECPR-392</a>: correct a residual <code>net.nhs.rmh</code> mention to <code>uk.nhs.ehr1</code> in a version-identifier example, and add non-normative guidance on the common forms of <code><em>system_id</em></code> (reverse domain name, UUID/GUID or ISO OID).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J Zeilstra,<br>
+S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 Jul 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Documentation fixes and typos (including <a href="https://specifications.openehr.org/tickets/SPECPR-392" target="_blank" rel="noopener">SPECPR-392</a>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu,<br>
 J Zeilstra</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>10 Jan 2025</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 Jan 2025</p></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top" colspan="4"><p class="tableblock"><strong>BASE Release 1.2.0</strong></p></th>
@@ -4603,7 +4622,7 @@ J Zeilstra</p></td>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-01-09 14:04:21 UTC
+Last updated 2026-12-04 11:27:16 UTC
 </div>
 </div>
 <script src="https://specifications.openehr.org/js/asciidoctor-tabs.js"></script>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.23">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <meta name="description" content="openEHR Resource Model specification">
 <meta name="keywords" content="openehr, resources">
 <title>Resource Model</title>
@@ -109,7 +109,7 @@
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-center valign-top" colspan="2">&#169; 2003 - 2025 The openEHR Foundation</th>
+<th class="tableblock halign-center valign-top" colspan="2">&#169; 2003 - 2026 The openEHR Foundation</th>
 </tr>
 </thead>
 <tbody>
@@ -265,7 +265,7 @@
 <div class="sect2">
 <h3 id="_conformance"><a class="anchor" href="#_conformance"></a>1.5. Conformance</h3>
 <div class="paragraph">
-<p>Conformance of a data or software artifact to an openEHR specification is determined by a formal test of that artifact against the relevant <a href="https://specifications.openehr.org/releases/ITS/latest/index" target="_blank" rel="noopener">openEHR Implementation Technology Specification(s) (ITSs)</a>, such as an IDL interface or an XML-schema. Since ITSs are formal derivations from underlying models, ITS conformance indicates model conformance.</p>
+<p>Conformance of a data or software artifact to an openEHR specification is determined by a formal test of that artifact against the relevant <a href="https://specifications.openehr.org/releases/ITS/development/index" target="_blank" rel="noopener">openEHR Implementation Technology Specification(s) (ITSs)</a>, such as an IDL interface or an XML-schema. Since ITSs are formal derivations from underlying models, ITS conformance indicates model conformance.</p>
 </div>
 </div>
 </div>
@@ -287,7 +287,7 @@
 <div class="sect3">
 <h4 id="_natural_languages_and_translation"><a class="anchor" href="#_natural_languages_and_translation"></a>2.1.1. Natural Languages and Translation</h4>
 <div class="paragraph">
-<p>Authored resources contain natural language elements, and are therefore created in some original language, recorded in the <code><em>orginal_language</em></code> attribute of the <code>AUTHORED_RESOURCE</code> class. Information about translations is included in the translations attribute, which allows for one or more sets of translation details to be recorded. A resource is translated by doing the following:</p>
+<p>Authored resources contain natural language elements, and are therefore created in some original language, recorded in the <code><em>original_language</em></code> attribute of the <code>AUTHORED_RESOURCE</code> class. Information about translations is included in the translations attribute, which allows for one or more sets of translation details to be recorded. A resource is translated by doing the following:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -411,13 +411,7 @@
 <tr>
 <th class="tableblock halign-center valign-top"></th>
 <td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p><em>Current_revision_valid</em>: <code>(current_revision /= Void and not is_controlled) implies current_revision.is_equal ("(uncontrolled)")</code></p>
-</div></div></td>
-</tr>
-<tr>
-<th class="tableblock halign-center valign-top"></th>
-<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
-<p><em>Translations_valid</em>: <code>translations /= Void implies (not translations.is_empty and not translations.has (orginal_language.code_string))</code></p>
+<p><em>Translations_valid</em>: <code>translations /= Void implies (not translations.is_empty and not translations.has (original_language.code_string))</code></p>
 </div></div></td>
 </tr>
 <tr>
@@ -469,7 +463,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>author</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>author</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Primary translator name and other demographic details.</p>
 </div></div></td>
@@ -483,7 +477,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>other_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>other_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Any other meta-data.</p>
 </div></div></td>
@@ -538,7 +532,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>original_author</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>original_author</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Original author of this resource, with all relevant details, including organisation.</p>
 </div></div></td>
@@ -566,8 +560,8 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>parent_resource</strong>: <code><a href="#_authored_resource_class">AUTHORED_RESOURCE</a><br>
-{default&#160;=&#160;}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>parent_resource</strong>: <code><a href="#_authored_resource_class">AUTHORED_RESOURCE</a></code><br>
+<code>{default&#160;=&#160;}</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Reference to owning resource.</p>
 </div></div></td>
@@ -609,7 +603,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ip_acknowledgements</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ip_acknowledgements</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>List of acknowledgements of other IP directly referenced in this archetype, typically terminology codes, ontology ids etc. Recommended keys are the widely known name or namespace for the IP source, as shown in the following example:</p>
 </div>
@@ -624,7 +618,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>references</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>references</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>List of references of material on which this artefact is based, as a keyed list of strings. The keys should be in a standard citation format.</p>
 </div></div></td>
@@ -638,7 +632,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>conversion_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>conversion_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Details related to conversion process that generated this model from an original, if relevant, as a list of name/value pairs. Typical example with recommended tags:</p>
 </div>
@@ -661,9 +655,27 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>other_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>other_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Additional non-language-sensitive resource meta-data, as a list of name/value pairs.</p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><strong>Invariants</strong></p></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p><em>Original_author_valid</em>: <code>not original_author.is_empty</code></p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p><em>Lifecycle_state_valid</em>: <code>not lifecycle_state.is_empty</code></p>
+</div></div></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-top"></th>
+<td class="tableblock halign-left valign-top" colspan="2"><div class="content"><div class="paragraph">
+<p><em>Parent_resource_valid</em>: <code>parent_resource /= Void implies parent_resource.description = self</code></p>
 </div></div></td>
 </tr>
 </tbody>
@@ -730,14 +742,14 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>original_resource_uri</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>original_resource_uri</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>URIs of original clinical document(s) or description of which resource is a formalisation, in the language of this description item; keyed by meaning.</p>
 </div></div></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>0..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>other_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>other_details</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Additional language-senstive resource metadata, as a list of name/value pairs.</p>
 </div></div></td>
@@ -790,7 +802,7 @@ translations.has_key (d.language.code_string)))</code></p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-top"><p class="tableblock"><strong>1..1</strong></p></th>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>documentation</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>, <a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;&gt;&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>documentation</strong>: <code><a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_hash_class">Hash<sup></a>&lt;<a href="/releases/BASE/development/foundation_types.html#_string_class">String</sup></a>,<a href="/releases/BASE/development/foundation_types.html#_string_class" target="_blank" rel="noopener">String</a>&gt;&gt;&gt;</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Documentary annotations in a multi-level keyed structure.</p>
 </div></div></td>
@@ -821,11 +833,26 @@ translations.has_key (d.language.code_string)))</code></p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.10.0</p></td>
+<th class="tableblock halign-center valign-top" colspan="4"><p class="tableblock"><strong>BASE Release 1.3.0 (unreleased)</strong></p></th>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue"></a>1.10.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://specifications.openehr.org/tickets/SPECBASE-48" target="_blank" rel="noopener">SPECBASE-48</a>: Add <code>RESOURCE_DESCRIPTION</code> invariants (<code>Original_author_valid</code>, <code>Lifecycle_state_valid</code>, <code>Parent_resource_valid</code>) that were missing from the source BMM.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>22 Jun 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add BMM definition of BASE and render class asciidoc files (<a href="https://specifications.openehr.org/tickets/SPECBASE-48" target="_blank" rel="noopener">SPECBASE-48</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S Iancu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11 May 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.10.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://specifications.openehr.org/tickets/SPECBASE-6" target="_blank" rel="noopener">SPECBASE-6</a>: Specify language attributes of <code>RESOURCE_DESCRIPTION_ITEM</code> and <code>TRANSLATION_DETAILS</code> as being coded by a subset of RFC 5646 language tag standard.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">T Beale,<br>
 S Iancu</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="latest_issue_date"></a>09 Jan 2025</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">09 Jan 2025</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"></td>
@@ -853,7 +880,7 @@ S Iancu</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.8.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://specifications.openehr.org/tickets/SPECBASE-23" target="_blank" rel="noopener">SPECBASE-23</a>: Add <code><em>other_contributors</em></code> to <code>TRANSLATION_DETAILS</code>.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">S Garde</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">[22 Feb 2021</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22 Feb 2021</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"></td>
@@ -946,7 +973,7 @@ S Iancu</p></td>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-01-09 14:04:08 UTC
+Last updated 2026-12-04 11:27:16 UTC
 </div>
 </div>
 <script src="https://specifications.openehr.org/js/asciidoctor-tabs.js"></script>
